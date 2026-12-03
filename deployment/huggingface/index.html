@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Stance Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <span class="logo">🌍</span>
+        <div>
+            <h1>Climate Stance Detection</h1>
+            <p>Multilingual AI-Powered Stance Analysis</p>
+        </div>
+    </div>
+    <span class="model-badge">Gemma 3 · QLoRA</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
+        <h2>Understanding Perspectives on Climate Change</h2>
+        <p>
+            Analyse Hindi and Bengali comments individually or upload
+            an entire CSV dataset for automated climate stance detection.
+        </p>
+    </section>
+
+    <section class="claim-card">
+        <h3>🎯 Target Claim</h3>
+        <p>Climate change and global warming is a serious concern.</p>
+    </section>
+
+    <div class="backend-status" id="backendStatus" role="status">
+        ⚪ Model backend not connected
+    </div>
+
+    <!-- PREDICTION MODE SELECTION -->
+
+    <div class="mode-tabs">
+        <button id="singleTab" class="tab-btn active"
+                aria-controls="singlePanel" aria-pressed="true">
+            💬 Single Comment Prediction
+        </button>
+
+        <button id="batchTab" class="tab-btn"
+                aria-controls="batchPanel" aria-pressed="false">
+            📁 Batch CSV Prediction
+        </button>
+    </div>
+
+    <!-- SINGLE COMMENT PREDICTION -->
+
+    <section id="singlePanel" class="prediction-card">
+
+        <h2>Single Comment Prediction</h2>
+
+        <p class="subtitle">
+            Select a language and enter a comment to predict its stance.
+        </p>
+
+        <label for="language">Select Language</label>
+
+        <select id="language">
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Bengali">Bengali (বাংলা)</option>
+        </select>
+
+        <label for="comment">Enter Your Comment</label>
+
+        <textarea
+            id="comment"
+            rows="6"
+            maxlength="2000"
+            placeholder="Enter a climate-related comment here..."
+        ></textarea>
+
+        <div class="character-count">
+            <span id="charCount">0</span>/2000 characters
+        </div>
+
+        <div class="button-group">
+            <button id="predictBtn" class="primary-btn" disabled>
+                Predict Stance
+            </button>
+
+            <button id="clearBtn" class="secondary-btn">
+                Clear
+            </button>
+        </div>
+
+        <div id="loading" class="loading" hidden>
+            Analysing your comment...
+        </div>
+
+        <div id="errorMessage" class="error-message"
+             role="alert" hidden></div>
+
+        <div id="result" class="result-card" aria-live="polite">
+            <h3>Prediction Result</h3>
+
+            <div id="predictionLabel" class="prediction-label">
+                Awaiting Prediction
+            </div>
+
+            <p id="predictionDescription">
+                Enter a comment to get started.
+            </p>
+        </div>
+
+        <div class="examples-section">
+
+            <h2>Try Example Comments</h2>
+
+            <div class="example-grid">
+
+                <div class="example-card">
+
+                    <h3>Hindi Examples</h3>
+
+                    <button class="example-btn"
+                        data-language="Hindi"
+                        data-text="जलवायु परिवर्तन एक गंभीर समस्या है और हमें तुरंत कार्रवाई करनी चाहिए।">
+                        Favour Example
+                    </button>
+
+                    <button class="example-btn"
+                        data-language="Hindi"
+                        data-text="ग्लोबल वार्मिंग कोई गंभीर समस्या नहीं है।">
+                        Against Example
+                    </button>
+
+                    <button class="example-btn"
+                        data-language="Hindi"
+                        data-text="आज मौसम बहुत अच्छा है।">
+                        None Example
+                    </button>
+
+                </div>
+
+                <div class="example-card">
+
+                    <h3>Bengali Examples</h3>
+
+                    <button class="example-btn"
+                        data-language="Bengali"
+                        data-text="জলবায়ু পরিবর্তন একটি গুরুতর সমস্যা এবং আমাদের এখনই পদক্ষেপ নেওয়া উচিত।">
+                        Favour Example
+                    </button>
+
+                    <button class="example-btn"
+                        data-language="Bengali"
+                        data-text="বিশ্ব উষ্ণায়ন কোনো গুরুতর সমস্যা নয়।">
+                        Against Example
+                    </button>
+
+                    <button class="example-btn"
+                        data-language="Bengali"
+                        data-text="আজকের আবহাওয়া খুব সুন্দর।">
+                        None Example
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- BATCH CSV PREDICTION -->
+
+    <section id="batchPanel" class="prediction-card" hidden>
+
+        <h2>Batch CSV Prediction</h2>
+
+        <p class="subtitle">
+            Upload a CSV file containing IDs and comments.
+            The model will predict the stance of every comment
+            and generate a downloadable CSV file.
+        </p>
+
+        <div class="instructions-card">
+
+            <h3>📋 Required CSV Format</h3>
+
+            <p>Your CSV file must contain these two columns:</p>
+
+            <div class="column-tags">
+                <span>id</span>
+                <span>text</span>
+            </div>
+
+            <p>
+                Hindi and Bengali comments can be included
+                together in the same CSV file.
+            </p>
+
+            <button id="sampleBtn" class="secondary-btn">
+                Download Sample CSV
+            </button>
+
+        </div>
+
+        <!-- FILE UPLOAD -->
+
+        <div id="dropZone" class="upload-area">
+
+            <div class="upload-icon">📂</div>
+
+            <h3>Drag and drop your CSV file here</h3>
+
+            <p>or choose a file from your computer</p>
+
+            <input
+                type="file"
+                id="csvFile"
+                accept=".csv,text/csv"
+                hidden
+            >
+
+            <button id="chooseFileBtn" class="primary-btn">
+                Choose CSV File
+            </button>
+
+            <small>Supported format: UTF-8 CSV (.csv)</small>
+
+        </div>
+
+        <!-- UPLOADED FILE INFORMATION -->
+
+        <div id="fileInfo" class="file-info" hidden>
+
+            <h3>Uploaded Dataset</h3>
+
+            <p>File name: <strong id="fileName">—</strong></p>
+
+            <p>File size: <strong id="fileSize">—</strong></p>
+
+            <p>Total comments: <strong id="totalRows">0</strong></p>
+
+            <p id="validationStatus" class="validation-status"></p>
+
+        </div>
+
+        <!-- INPUT PREVIEW -->
+
+        <div id="previewSection" class="table-section" hidden>
+
+            <h3>Dataset Preview</h3>
+
+            <p>First 5 comments from your uploaded CSV file.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Text</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="previewBody"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div id="batchError" class="error-message"
+             role="alert" hidden></div>
+
+        <div class="button-group">
+
+            <button id="batchPredictBtn"
+                    class="primary-btn" disabled>
+                Predict All Stances
+            </button>
+
+            <button id="resetBatchBtn" class="secondary-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <!-- PROGRESS -->
+
+        <div id="progressSection" class="progress-section" hidden>
+
+            <h3>Prediction Progress</h3>
+
+            <div class="progress-track"
+                 role="progressbar"
+                 id="progressTrack"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="progressBar" class="progress-bar"></div>
+
+            </div>
+
+            <div class="progress-info">
+
+                <span id="progressText">
+                    0 of 0 comments processed
+                </span>
+
+                <strong id="progressPercent">0%</strong>
+
+            </div>
+
+            <p id="batchStatus" role="status">
+                Preparing predictions...
+            </p>
+
+        </div>
+
+        <!-- BATCH RESULTS -->
+
+        <div id="batchResults" class="batch-results" hidden>
+
+            <h2>Batch Prediction Results</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card favour">
+                    <h3 id="favourCount">0</h3>
+                    <p>Favour</p>
+                </div>
+
+                <div class="summary-card against">
+                    <h3 id="againstCount">0</h3>
+                    <p>Against</p>
+                </div>
+
+                <div class="summary-card neutral">
+                    <h3 id="noneCount">0</h3>
+                    <p>None</p>
+                </div>
+
+            </div>
+
+            <p class="completion-message" id="completionMessage">
+                Predictions completed successfully.
+            </p>
+
+            <h3>Prediction Preview</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Predicted Stance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="outputBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <button id="downloadBtn"
+                    class="download-btn" disabled>
+                ⬇ Download Predictions CSV
+            </button>
+
+            <p class="download-note">
+                Output file contains only id and predicted_stance.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- STANCE CATEGORIES -->
+
+    <section class="stance-section">
+
+        <h2>Understanding Stance Categories</h2>
+
+        <div class="stance-grid">
+
+            <div class="stance-card favour">
+                <span class="stance-icon">✓</span>
+                <h3>Favour</h3>
+                <p>
+                    The comment supports the claim that climate
+                    change and global warming are serious concerns.
+                </p>
+            </div>
+
+            <div class="stance-card against">
+                <span class="stance-icon">✕</span>
+                <h3>Against</h3>
+                <p>
+                    The comment disagrees with or rejects
+                    the target climate change claim.
+                </p>
+            </div>
+
+            <div class="stance-card neutral">
+                <span class="stance-icon">−</span>
+                <h3>None</h3>
+                <p>
+                    The comment does not express a clear
+                    stance towards the target claim.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODEL INFORMATION -->
+
+    <section class="model-section">
+
+        <h2>About the AI Model</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>Gemma 3</h3>
+                <p>Base Model</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>12B</h3>
+                <p>Base Model Parameters</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>QLoRA</h3>
+                <p>Fine-Tuning Technique</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>4-bit</h3>
+                <p>Base Model Quantization</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>2</h3>
+                <p>Supported Languages</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>3</h3>
+                <p>Stance Categories</p>
+            </div>
+
+        </div>
+
+        <p class="model-description">
+            This project uses a fine-tuned Gemma 3 12B instruction
+            model with Quantized Low-Rank Adaptation (QLoRA)
+            to identify climate-related stances in Hindi and Bengali.
+        </p>
+
+        <a class="model-link"
+           href="https://huggingface.co/rupanshi-dhanger/climate-stance-detection"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Trained Model on Hugging Face →
+        </a>
+
+    </section>
+
+    <!-- ABOUT PROJECT -->
+
+    <section class="about-section">
+
+        <h2>About This Project</h2>
+
+        <p>
+            Indic Climate Stance Detection is a Natural Language
+            Processing project designed to analyse public opinions
+            about climate change in Indian regional languages.
+        </p>
+
+        <p>
+            The application supports individual comment analysis
+            and batch dataset prediction with downloadable results.
+        </p>
+
+        <p>
+            Predictions are generated by an AI model and may
+            occasionally be incorrect.
+        </p>
+
+        <p>
+            Uploaded comments are sent to the inference backend
+            during prediction. Avoid uploading confidential or
+            personally identifiable information.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>Indic Climate Stance Detection</h3>
+    <p>Natural Language Processing | Academic Project</p>
+    <p>Powered by Gemma 3, QLoRA and Hugging Face</p>
+</footer>
+
+</body>
+</html>
