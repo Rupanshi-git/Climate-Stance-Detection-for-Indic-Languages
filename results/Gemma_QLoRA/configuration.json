@@ -1,0 +1,17 @@
+{
+  "model": "unsloth/gemma-3-12b-it-unsloth-bnb-4bit",
+  "max_len": 256,
+  "rank": 16,
+  "full_epochs": 2,
+  "human_epochs": 1,
+  "lr_full": 5e-05,
+  "lr_human": 2e-05,
+  "gradient_accumulation": 16,
+  "seed": 42,
+  "labels": [
+    "Against",
+    "Favour",
+    "None"
+  ],
+  "dataset_sha256": "efe9d1e40c48ed076ab9409cbe2f564ae13baf3c805f15b902ae56e42fb64da6"
+}
