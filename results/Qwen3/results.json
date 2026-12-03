@@ -1,0 +1,78 @@
+{
+  "validation": {
+    "accuracy": 0.76,
+    "macro_f1": 0.7684,
+    "weighted_f1": 0.7602,
+    "report_dict": {
+      "Against": {
+        "precision": 0.8536585365853658,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8433734939759037,
+        "support": 42.0
+      },
+      "Favour": {
+        "precision": 0.7647058823529411,
+        "recall": 0.78,
+        "f1-score": 0.7722772277227723,
+        "support": 50.0
+      },
+      "None": {
+        "precision": 0.6896551724137931,
+        "recall": 0.6896551724137931,
+        "f1-score": 0.6896551724137931,
+        "support": 58.0
+      },
+      "accuracy": 0.76,
+      "macro avg": {
+        "precision": 0.7693398637840333,
+        "recall": 0.7676628352490421,
+        "f1-score": 0.7684352980374897,
+        "support": 150.0
+      },
+      "weighted avg": {
+        "precision": 0.7605930176948829,
+        "recall": 0.76,
+        "f1-score": 0.7602369875541771,
+        "support": 150.0
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.8133,
+    "macro_f1": 0.8196,
+    "weighted_f1": 0.8159,
+    "report_dict": {
+      "Against": {
+        "precision": 0.975,
+        "recall": 0.8478260869565217,
+        "f1-score": 0.9069767441860465,
+        "support": 46.0
+      },
+      "Favour": {
+        "precision": 0.7291666666666666,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7777777777777778,
+        "support": 42.0
+      },
+      "None": {
+        "precision": 0.7741935483870968,
+        "recall": 0.7741935483870968,
+        "f1-score": 0.7741935483870968,
+        "support": 62.0
+      },
+      "accuracy": 0.8133333333333334,
+      "macro avg": {
+        "precision": 0.8261200716845879,
+        "recall": 0.8184509895589839,
+        "f1-score": 0.8196493567836404,
+        "support": 150.0
+      },
+      "weighted avg": {
+        "precision": 0.8231666666666666,
+        "recall": 0.8133333333333334,
+        "f1-score": 0.8159173126614987,
+        "support": 150.0
+      }
+    }
+  }
+}
