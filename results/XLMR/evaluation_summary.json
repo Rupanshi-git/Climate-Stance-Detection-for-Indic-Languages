@@ -1,0 +1,46 @@
+{
+    "model_name": "FacebookAI/xlm-roberta-base",
+    "dataset_size": 3000,
+    "training_samples": 2700,
+    "validation_samples": 150,
+    "test_samples": 150,
+    "label_mapping": {
+        "Against": 0,
+        "Favour": 1,
+        "None": 2
+    },
+    "max_length": 256,
+    "configured_epochs": 5,
+    "completed_epochs": 5.0,
+    "learning_rate": 2e-05,
+    "training_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "training_time_minutes": 10.911461226145427,
+    "best_checkpoint": "/content/xlmr_checkpoints/checkpoint-845",
+    "best_validation_macro_f1": 0.6698325861763289,
+    "validation_results": {
+        "validation_loss": 1.6254260540008545,
+        "validation_accuracy": 0.6666666666666666,
+        "validation_precision": 0.673201478539115,
+        "validation_recall": 0.6694690749863165,
+        "validation_macro_f1": 0.6698325861763289,
+        "validation_weighted_f1": 0.6676645644961122,
+        "validation_mcc": 0.4978127326871278,
+        "validation_runtime": 0.6112,
+        "validation_samples_per_second": 245.407,
+        "validation_steps_per_second": 31.085,
+        "epoch": 5.0
+    },
+    "test_results": {
+        "test_loss": 1.7938517332077026,
+        "test_accuracy": 0.6333333333333333,
+        "test_precision": 0.6438914027149321,
+        "test_recall": 0.6501591754046172,
+        "test_macro_f1": 0.6365203308462027,
+        "test_weighted_f1": 0.630121811556481,
+        "test_mcc": 0.45841510560405374,
+        "test_runtime": 0.7972,
+        "test_samples_per_second": 188.149,
+        "test_steps_per_second": 23.832
+    }
+}
