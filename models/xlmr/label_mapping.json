@@ -1,0 +1,12 @@
+{
+    "label2id": {
+        "Against": 0,
+        "Favour": 1,
+        "None": 2
+    },
+    "id2label": {
+        "0": "Against",
+        "1": "Favour",
+        "2": "None"
+    }
+}
