@@ -1,0 +1,9 @@
+Evaluation Metric,Score
+Accuracy,0.7593
+Precision (Macro),0.7445
+Recall (Macro),0.7087
+Macro F1,0.7226
+Weighted F1,0.7566
+Micro F1,0.7593
+Balanced Accuracy,0.7086824806
+MCC,0.6003336114
