@@ -1,0 +1,14 @@
+unsloth
+torch
+transformers
+peft
+accelerate
+bitsandbytes
+fastapi
+uvicorn
+pydantic
+pandas
+requests
+python-multipart
+sentencepiece
+safetensors
